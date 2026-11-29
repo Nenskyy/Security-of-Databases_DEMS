@@ -1,10 +1,40 @@
 {
     "targets": [
         {
-            "name": "entire_graph",
+            "name": "graph_schema",
             "target_details": [
                 {
-                    "type": "ALL",
+                    "type": "VERTEX_LABEL",
+                    "label": "*",
+                    "properties": null
+                },
+                {
+                    "type": "EDGE_LABEL",
+                    "label": "*",
+                    "properties": null
+                },
+                {
+                    "type": "PROPERTY_KEY",
+                    "label": "*",
+                    "properties": null
+                },
+                {
+                    "type": "INDEX_LABEL",
+                    "label": "*",
+                    "properties": null
+                }
+            ]
+        },
+        {
+            "name": "graph_data",
+            "target_details": [
+                {
+                    "type": "VERTEX",
+                    "label": "*",
+                    "properties": null
+                },
+                {
+                    "type": "EDGE",
                     "label": "*",
                     "properties": null
                 }
@@ -103,7 +133,6 @@
                     "label": "causes_event",
                     "properties": null
                 }
-                
             ]
         },
         {
@@ -308,70 +337,114 @@
         }
     ],
     "roles": [
-    {
-      "name": "project_admin",
-      "description": "Full project graph access",
-      "permissions": [
         {
-          "target": "entire_graph",
-          "operations": ["READ", "WRITE", "DELETE"]
+            "name": "project_admin",
+            "description": "Full project graph access",
+            "permissions": [
+                {
+                    "target": "graph_schema",
+                    "operations": [
+                        "READ",
+                        "WRITE",
+                        "DELETE"
+                    ]
+                },
+                {
+                    "target": "graph_data",
+                    "operations": [
+                        "READ",
+                        "WRITE",
+                        "DELETE"
+                    ]
+                },
+                {
+                    "target": "gremlin_target",
+                    "operations": [
+                        "EXECUTE"
+                    ]
+                }
+            ]
         },
         {
-          "target": "gremlin_target",
-          "operations": ["EXECUTE"]
+            "name": "contributor",
+            "description": "Everything on graph data, but no WRITE on schema",
+            "permissions": [
+                {
+                    "target": "graph_data",
+                    "operations": [
+                        "READ",
+                        "WRITE",
+                        "DELETE"
+                    ]
+                },
+                {
+                    "target": "graph_schema",
+                    "operations": [
+                        "READ"
+                    ]
+                },
+                {
+                    "target": "gremlin_target",
+                    "operations": [
+                        "EXECUTE"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "session_user",
+            "description": "Only access to session-related data",
+            "permissions": [
+                {
+                    "target": "service_graph",
+                    "operations": [
+                        "READ"
+                    ]
+                },
+                {
+                    "target": "service_schema",
+                    "operations": [
+                        "READ"
+                    ]
+                },
+                {
+                    "target": "gremlin_target",
+                    "operations": [
+                        "EXECUTE"
+                    ]
+                },
+                {
+                    "target": "sessions",
+                    "operations": [
+                        "WRITE"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "viewer",
+            "description": "Can only read",
+            "permissions": [
+                {
+                    "target": "graph_schema",
+                    "operations": [
+                        "READ"
+                    ]
+                },
+                {
+                    "target": "graph_data",
+                    "operations": [
+                        "READ"
+                    ]
+                },
+                {
+                    "target": "gremlin_target",
+                    "operations": [
+                        "EXECUTE"
+                    ]
+                }
+            ]
         }
-      ]
-    },
-    {
-      "name": "contributor",
-      "description": "Read and write, but not remove existing data",
-      "permissions": [
-        {
-          "target": "entire_graph",
-          "operations": ["READ", "WRITE"]
-        },
-        {
-          "target": "gremlin_target",
-          "operations": ["EXECUTE"]
-        }
-      ]
-    },
-    {
-      "name": "session_user",
-      "description": "Only access to session-related data",
-      "permissions": [
-        {
-          "target": "service_graph",
-          "operations": ["READ"]
-        },
-        {
-          "target": "service_schema",
-          "operations": ["READ"]
-        },
-        {
-          "target": "gremlin_target",
-          "operations": ["EXECUTE"]
-        },
-        {
-            "target": "sessions",
-            "operations": ["WRITE"]
-        }
-      ]
-    },
-    {
-      "name": "viewer",
-      "description": "Can only read",
-      "permissions": [
-        {
-          "target": "entire_graph",
-          "operations": ["READ"]
-        },
-        {
-          "target": "gremlin_target",
-          "operations": ["EXECUTE"]
-        }
-      ]
-    }
     ],
     "users": [
         {

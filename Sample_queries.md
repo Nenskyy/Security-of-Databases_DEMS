@@ -15,3 +15,10 @@ g.V().hasLabel('person').outE('has_account').inV().as('a').
   path()
 ```
 
+# General gremlin queries
+All edges between sessions and accounts:
+```
+g.V().hasLabel("session").
+  bothE().
+  where(otherV().hasLabel("device"))
+```

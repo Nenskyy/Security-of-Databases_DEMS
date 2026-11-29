@@ -469,7 +469,6 @@ The project's RBAC script uses five collection endpoints below the
 `AUTH_URL`:
 
 -   `/users`
--   `/groups`
 -   `/targets`
 -   `/belongs`
 -   `/accesses`
@@ -504,6 +503,7 @@ against the installed HugeGraph version before using them.
 
 ### 7.2 Groups
 
+Groups use a different API endpoint: $BASE/auth/groups.\
 List groups:
 
 ``` bash

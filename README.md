@@ -81,3 +81,10 @@ The DBMs interface is reachable on `https://localhost:8443`.
 There are multiple ways to interact using the interface. 
 - The graph scheme is shown on Graph-Overview > hugegraph
 - Gremlin Queries can be executed in Graph Query > GQL Traversal
+
+## Tests
+RBAC testing can be done with the command
+```
+pytest scripts/tests/
+```
+Note: The test adds and removes vertices to the graph. The added&removed vertices all start with "00Test-", so actual vertices with the same name might be affected.

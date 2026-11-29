@@ -21,8 +21,8 @@ We use the built-in RBAC options in Apache Hugegraph and set up the following ro
 
 | Role | Permission | Explanation
 | -------- | ------- | ------- |
-| Project Admin | READ, WRITE, DELETE, EXECUTE on the entire graph | The project admin gets full access to everything |
-| Contributor | READ, WRITE, EXECUTE on the entire graph | Contributor is allowed to add data to graph, but cannot remove already existing data. This limits the amount of damage that a single contributor can do. |
+| Project Admin | READ, WRITE, DELETE, EXECUTE on the entire graph and schema | The project admin gets full access to everything in the graph (except user management). |
+| Contributor | READ, WRITE, DELETE, EXECUTE on the entire graph | Contributor can fully modify all data in the graph, but cannot change the graph schema. |
 | Session User | READ and EXECUTE on all nodes and edges connected to sessions, WRITE only on sessions and the edges connected to sessions | The session user should only be able to interact with the data relevant for tracking services. We do the differentiation ebtween READ and WRITE rights, so that they f.ex. see the account involved in a session, but not change any data about that account. |
 | Viewer | READ, EXECUTE on the entire graph | Can observe the entire graph, useful for analysis and auditing | 
 
@@ -36,8 +36,8 @@ Currently, we are opting for disk encryption of the the disk that hosts the data
 
 One way to add encryption in the DBMS could be the following: Add middleware to the DBMS that decrypts specific sensitive data fields before sending it to the database. Any user with WRITE access to encrypted data would need two accounts, one that can read the graph and execute Gremlin queries, and a second account that has WRITE permission, but no EXECUTE permission. This way, they can use the first account for regular Gremlin queries, and the second to modify the graph without the option to bypass encryption with a Gremlin query.
 
-We also add HTTPS ... TODOOOO!!!!!!!
+We also add HTTPS ... TODOOOO
 
 
 ## 7. Testing, Backup & Recovery
-TODO
+RBAC testing can be done in `scripts/tests`. Here, for each role, we test READ, WRITE, DELETE, EXECUTE rights for each user on different kind of resources, including reading all vertices, all edges, all people, all sessions, as well as adding specific vertices and edges. Specifically, we tested if the session_user can only create session vertices but no service vertices, which they only have READ access to. 
