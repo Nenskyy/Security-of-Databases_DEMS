@@ -93,9 +93,10 @@ The HugeGraph UI is reachable on `https://localhost:8443`.
 There are multiple ways to interact using the interface. 
 - The graph scheme is shown on Graph-Overview > hugegraph
 - Gremlin Queries can be executed in Graph Query > GQL Traversal
+
 **IMPORTANT**: The Hubble interface shows all past Gremlin queries of all users that were entered through Hubble. As such, the Gremlin interface should not be used to add senstive data, as unauthorized users could see the query. For sensitive data, use the API calls listed in `curl_api_reference`.
 
-### Network security
+## Network security
 TLS terminates at the Caddy docker, and traffic behind it is plain HTTP on trusted interfaces only.
 
 | Port | Service | Protocol | Bound to | Purpose |
@@ -122,13 +123,13 @@ We use the built-in RBAC options in Apache HugeGraph and set up the following ro
 | -------- | ------- | ------- |
 | Project Admin | READ, WRITE, DELETE, EXECUTE on the entire graph and schema | The project admin gets full access to everything in the graph (except user management). |
 | Contributor | READ, WRITE, DELETE, EXECUTE on the entire graph | Contributor can fully modify all data in the graph, but cannot change the graph schema. |
-| Session User | READ and EXECUTE on all nodes and edges connected to sessions, WRITE only on sessions and the edges connected to sessions | The session user should only be able to interact with the data relevant for tracking services. We do the differentiation ebtween READ and WRITE rights, so that they f.ex. see the account involved in a session, but not change any data about that account. |
+| Session User | READ and EXECUTE on all nodes and edges connected to sessions, WRITE only on sessions and the edges connected to sessions | The session user should only be able to interact with the data relevant for tracking services. We do the differentiation between READ and WRITE rights, so that they f.ex. see the account involved in a session, but not change any data about that account. |
 | Viewer | READ, EXECUTE on the entire graph | Can observe the entire graph, useful for analysis and auditing | 
 
 The permissions are enforced even for Gremlin queries, so a viewer could not use Gremlin queries to modify the graph.
 
 ## Encryption
-We recommend using disk-encryption to protect data at rest. 
+We recommend using disk-encryption to protect data at rest. This can be done with FileVault on MacOS, BitLocker on Windows, and dm-crypt on Linux. We are encrypting the pii field of `person` to show that individual field encryption is possible, but we do not recommend it for any data that should be used for querying, as it would prevent searching for that property. Finally, we are using HTTPS for Hubble, while the API is only available on localhost, giving us encryption in transit.
 
 ## Tests
 RBAC testing can be done with the command
@@ -136,3 +137,13 @@ RBAC testing can be done with the command
 pytest scripts/tests/
 ```
 Note: The test adds and removes vertices to the graph. The `person` and `service` vertices being added and removed all start with "00Test-", while the `session` vertices all have dates starting with 1111-11-11, so actual vertices with the same name might be affected if they have the same properties.
+
+## Logging
+Logs are exported to `logs/`. The main logfile is `logs/slow_query.log`, which logs all interactions with the database. This file initially logged all actions that take longer than a threshold time, but we lowered this threshold to 10ms, leading to complete logging of all actions. The file is exported from the Docker Container. It can be exported to a different location by modifying the following lines in `hugegraph/docker/docker-compose.yml`:
+```bash
+services:
+  server:
+    # ...
+    volumes:
+      - ../../logs:/hugegraph-server/logs   # <-- Change ../../logs to target directory
+```
