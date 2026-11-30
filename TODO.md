@@ -23,7 +23,7 @@
   - [x] setup_db.sh
   - [x] setup_environment.sh
   - [x] stop_docker.sh
-  - [ ] full_setup.sh
+  - [x] full_setup.sh
   - [x] rbac_config.py
   - [x] test_rbac.py
 - [x] Salt and hashing function on new PII data

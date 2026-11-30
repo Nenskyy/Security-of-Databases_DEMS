@@ -16,5 +16,5 @@ echo "setup DB"
 echo "Sending request to get version number back"
 #This is only available on localhost, as it's for the hubble, not the UI!
 curl http://localhost:8080/versions
-#This is only available on localhost, as it's for the hubble, not the UI!
+#We print the correct address for the user, as they will access the DB via the UI, which is behind a https proxy
 echo "done. Running at: https://localhost:8443"
