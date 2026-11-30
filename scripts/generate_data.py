@@ -298,6 +298,9 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
     # Used to connect devices
     all_laptops = []
 
+    # Used later to add devices with multiple accounts
+    all_accounts = []
+
     users, used_usernames, host_counter = [], set(), {}
     for n, (name, dept) in enumerate(zip(people, assignment), start=1):
         dept_roles, office_net = DEPARTMENTS[dept]
@@ -323,6 +326,7 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
                         key=["low", "medium", "high"].index)
         account = g.vertex("account", account_id=f"ACC-{n:04d}", username=username,
                            type="employee", is_active=True, privilege_level=privilege)
+        all_accounts.append(account)
         g.edge("has_account", person, account)
         for role_name in dept_roles:
             g.edge("has_role", account, roles[role_name])
@@ -396,6 +400,33 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
         g.edge("causes_event", user["account"], event)
         g.edge("originated_from", event, user["ip"])
         g.edge("targeted", event, services[rng.choice(user["allowed"])])
+
+
+    ## Have devices with sessions for 3 or more accounts
+    violating_devices = rng.sample(range(len(all_laptops)), 2)
+    for laptop_id in violating_devices:
+        # Create 3-5 sessions from different accounts from the device
+        num_sessions = rng.randint(3,5)
+        selected_accounts = rng.sample(all_accounts, num_sessions) 
+
+        # All sessions should have same service
+        service = rng.choice(list(SERVICES.keys()))
+
+        for account_vertex in selected_accounts:
+
+            opened = (START_DATE + timedelta(days=rng.randrange(28),
+                                                hours=rng.randint(7, 18),
+                                                minutes=rng.randrange(60),
+                                                seconds=rng.randrange(60)))
+            closed = opened + timedelta(minutes=rng.randint(2, 240))
+
+            session = g.vertex("session", date_opened=iso(opened), date_closed=iso(closed))
+
+
+            g.edge("session_created_by", session, account_vertex)
+            g.edge("session_used_service", session, services[service])
+            g.edge("session_from_device", session, all_laptops[laptop_id])
+
 
     public_ip = g.vertex("ip_address", address="203.0.113.50", is_public=True)
     g.edge("in_network", public_ip, internet)
