@@ -131,7 +131,11 @@ class GraphBuilder:
 
     def insert(self):
         """
-
+        Function to insert values into the graph using the edges and
+        vertices already set in self.vertices and self.edges
+        Returns:
+            list: List of Any or None returned by the request to the graph
+            DB to create tne entries
         """
         ids = []
         for i in range(0, len(self.vertices), BATCH_SIZE):
@@ -166,7 +170,14 @@ def iso(moment:datetime)->str:
     return moment.strftime(common.DATE_FORMAT)
 
 
-def ascii_slug(text):
+def ascii_slug(text: str):
+    """
+    Converts a string to an ascii slug
+    Args:
+        text (str): The string to convert
+    Returns:
+        str: The converted string
+    """
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return "".join(c for c in text.lower() if c.isalnum())
 
@@ -209,7 +220,21 @@ def delete_generated_data():
             raise RuntimeError(f"Could not delete {label} vertices: {result}")
         print(f"Deleted all {label} vertices")
 
-def build(people: list[str], n_sessions: int, n_violations: int, seed: int):
+def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
+        -> tuple[GraphBuilder, list, dict]:
+    """
+    Takes variables and seed to create a version of the GraphBuilder and
+    also return the list of violations and the dictionary of name->safe_word
+    Args:
+        people (list[str]): A list of people's names to create as vertices
+        n_sessions (int): The number of sessions to build into the graph
+        n_violations (int): The number of violations to build into the graph
+        seed (int): The random seed used for random generation of values used
+    Returns:
+        tuple[GraphBuilder, list, dict]: The GraphBuilder instance to build,
+        the list of violations created, and the dictionary of
+        name->safe_word values
+    """
     rng = random.Random(seed)
     g = GraphBuilder()
 
@@ -356,6 +381,12 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int):
 
 
 def main():
+    """
+    Main function that generates the GraphBuilder to then insert the data
+    into the graph database by using GraphBuilder.insert()
+    Afterwards, it generates files with list of violations and safe_words,
+    so it can be verified later
+    """
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--people", type=int, default=20, help="number of people")
@@ -395,6 +426,10 @@ def main():
 
 
 if __name__ == "__main__":
+    """
+    Runs the main() function when entering this file and holds a general 
+    try catch all for logging purposes
+    """
     try:
         main()
     except Exception as error:
