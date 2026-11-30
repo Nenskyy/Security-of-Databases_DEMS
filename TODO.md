@@ -16,7 +16,7 @@
   - [x] create_env.py
   - [x] common.py
   - [ ] generate_data.py
-  - [ ] pii.py
+  - [x] pii.py
   - [x] setup_rbac.py
   - [x] setup_schema.py
   - [ ] create_docker.sh
