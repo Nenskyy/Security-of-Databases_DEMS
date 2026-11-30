@@ -155,7 +155,14 @@ class GraphBuilder:
         return ids
 
 
-def iso(moment):
+def iso(moment:datetime)->str:
+    """
+    Returns a datetime object in the iso format, for use in the graph DB
+    Args:
+        moment (datetime): The datetime object to convert
+    Returns:
+        str: The ISO formatted datetime object
+    """
     return moment.strftime(common.DATE_FORMAT)
 
 
