@@ -131,6 +131,9 @@ The permissions are enforced even for Gremlin queries, so a viewer could not use
 ## Encryption
 We recommend using disk-encryption to protect data at rest. This can be done with FileVault on MacOS, BitLocker on Windows, and dm-crypt on Linux. We are encrypting the pii field of `person` to show that individual field encryption is possible, but we do not recommend it for any data that should be used for querying, as it would prevent searching for that property. Finally, we are using HTTPS for Hubble, while the API is only available on localhost, giving us encryption in transit.
 
+## Backup and recovery
+The project uses **full cold physical backups** of the HugeGraph data volume, including graph data, schema and access control information. Backups are compressed, encrypted with GPG and protected by a signed SHA-256 manifest. The component supports manual and scheduled backups, configurable retention, secondary SFTP storage and recovery into a separate Docker project. See [backup/README.md](backup/README.md) for architecture, configuration, usage and limitations.
+
 ## Tests
 RBAC testing can be done with the command
 ```

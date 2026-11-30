@@ -1,0 +1,14 @@
+[Unit]
+Description=DEMS HugeGraph full cold backup
+
+[Service]
+Type=oneshot
+# Adjust to the location of the repository.
+WorkingDirectory=%h/Security-of-Databases_DEMS
+ExecStart=/usr/bin/python3 backup/backup.py run --reason scheduled
+# Starts the database again if the backup process itself was killed.
+ExecStopPost=/usr/bin/python3 backup/backup.py recover-source
+TimeoutStartSec=1h
+# A stop request reaches only the backup program, which then restarts the server.
+KillMode=mixed
+TimeoutStopSec=10min

@@ -1,0 +1,42 @@
+# Configuration of the backup tool. setup_keys.py writes a copy with your key
+# fingerprints to <base>/config.toml. This file contains no secrets.
+
+[paths]
+# Keys, backup sets, state and logs are kept below this folder, outside the repository.
+base = "~/dems-backup"
+
+[source]
+project = "dems_hugegraph"
+service = "server"
+volume = "dems_hugegraph_server-data"
+data_path = "/hugegraph-server/rocksdb-data"
+
+[images]
+# Pinned by digest. A backup and its recovery use exactly this server image.
+server = "hugegraph/hugegraph@sha256:42542818a6079510b7cdc63181ccea3158c8b4dc894954e0c9356c5e9315674e"
+helper = "alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
+
+[keys]
+recipient = ""              # fingerprint of the recovery (encryption) key
+signing = ""                # fingerprint of the signing key used by this computer
+trusted_signers = []        # signatures of these keys are accepted
+secrets_label = "set-1"     # names the stored version of .env that belongs to a backup
+
+[backup]
+stop_timeout_seconds = 60   # a server that needs longer is not backed up
+health_timeout_seconds = 240
+keep_scheduled = 14         # manual backups are never removed automatically
+min_free_mb = 1024
+
+[secondary]
+enabled = false             # true after the SFTP container is running
+host = "127.0.0.1"
+port = 2222
+user = "backup"
+timeout_seconds = 120
+
+[recovery]
+port = 18090                # localhost port of a recovered server
+java_options = "-Xms256m -Xmx768m"
+memory_limit = "1536m"
+slow_query_threshold_ms = 10   # project logging setting; 0 leaves the image default
