@@ -130,6 +130,9 @@ class GraphBuilder:
         self.edges.append((label, out_index, in_index))
 
     def insert(self):
+        """
+
+        """
         ids = []
         for i in range(0, len(self.vertices), BATCH_SIZE):
             ids += common.request(common.GRAPH_URL, "POST", "/graph/vertices/batch",
@@ -161,9 +164,15 @@ def ascii_slug(text):
     return "".join(c for c in text.lower() if c.isalnum())
 
 
-def generate_people(count: int, seed:int = 42):
+def generate_people(count: int, seed:int = 42) -> list:
     """
         Generates <count> fake names
+        Args:
+            count (int): The number of fake names to generate
+            seed (int, optional): The random seed for the fake names
+        Returns:
+            list: A list of fake names generated
+
     """
     Faker.seed(seed)
     fake = Faker("en_US")
@@ -171,12 +180,19 @@ def generate_people(count: int, seed:int = 42):
 
 
 def graph_has_data():
+    """
+    Checks if the current graph URL already has created vertices
+    Returns:
+        bool: True if the graph URL already has data
+    """
     found = common.request(common.GRAPH_URL, "GET", "/graph/vertices?label=person&limit=1")
     return bool(found and found.get("vertices"))
 
 
 def delete_generated_data():
-    """Delete every vertex (and with it every edge) of the data labels."""
+    """
+    Delete every vertex (and with it every edge) of the data labels.
+    """
     for label in DATA_LABELS:
         result = common.request(common.BASE_URL, "POST", "/gremlin", {
             "gremlin": f"g.V().hasLabel('{label}').drop()",
