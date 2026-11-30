@@ -22,8 +22,8 @@ BATCH_SIZE = 500
 EXPECTED_VIOLATIONS_PATH = common.ROOT_DIR / "data" / "expected_violations.json"
 #Path to store the list of hashed safe words, so we can check the hashing
 # worked
-EXPECTED_SAFE_WORDS_PATH = common.ROOT_DIR / "data" / ("expected_safe "
-                                                       "words.json")
+EXPECTED_SAFE_WORDS_PATH = (common.ROOT_DIR / "data" /
+                            "expected_safe_words.json")
 
 #Every vertex label this script creates
 DATA_LABELS = [
@@ -99,8 +99,9 @@ class GraphBuilder:
         """
         Init. the list of vertices and edges
         """
-        self.vertices = [str, dict]  # {"label", "properties"}
-        self.edges = []    # (label, out_index, in_index)
+        self.vertices: list[dict] = []  # {"label", "properties"}
+        self.edges: list[
+            tuple[str, int, int]] = []  # (label, out_index, in_index)
 
     def vertex(self, label: str, **properties: dict | str | bool)-> int :
         """
