@@ -3,6 +3,8 @@
 This is a group project to create a graph data base for the class _Security of Databases_ at the University of Luxembourg. The database should help with asset management, session control, and investigating security incidents.\
 We are using Apache Hugegraphs as an underlying DBMS, and implement a simple RBAC scheme on top of this.
 
+![Picture of the graph schema](https://github.com/thedraken/Security-of-Databases_DEMS/blob/main/pngs/graph_scheme.png "Graph schema")
+
 ## Setup
 ### Script setup
 You can use `./full_setup.sh` to create the environment, create the docker, and then setup the DB. The steps are also broken down into:
@@ -88,4 +90,4 @@ RBAC testing can be done with the command
 ```
 pytest scripts/tests/
 ```
-Note: The test adds and removes vertices to the graph. The added&removed vertices all start with "00Test-", so actual vertices with the same name might be affected.
+Note: The test adds and removes vertices to the graph. The `person` and `service` vertices being added and removed all start with "00Test-", while the `session` vertices all have dates starting with 1111-11-11, so actual vertices with the same name might be affected if they have the same properties.
