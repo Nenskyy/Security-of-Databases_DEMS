@@ -1,10 +1,12 @@
+"""
+Uses the data from json/graph_schema.json to set up the graph schema.
+"""
 import json
 import requests
 import common
 
 from pathlib import Path
 
-# HUGEGRAPH_AUTH_TOKEN_SECRET = os.getenv("HUGEGRAPH_AUTH_TOKEN_SECRET")
 
 schema_path = Path(__file__).parent.parent / "json" / "graph_schema.json"
 
@@ -12,6 +14,7 @@ with open(schema_path, "r", encoding="utf8") as file:
     schema = json.load(file)
 
 def request(method, endpoint, body=None):
+    """ Do the API call """
     return common.request(common.GRAPH_URL, method, endpoint, body)
 
 

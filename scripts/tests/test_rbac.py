@@ -366,6 +366,11 @@ def get_operations():
     return operations
 
 def clean_up():
+    """
+    Cleans up all vertices that were added for tests.
+    These are the person and service labels starting with
+    '00Test-' and the session vertices that have the year 1111.
+    """
      # Get admin password
     un = USERS["admin"]["username"]
     pw = USERS["admin"]["password"]
@@ -402,6 +407,10 @@ def clean_up():
 
 @pytest.mark.parametrize("role", USERS.keys())
 def test_rbac_start(role):
+    """
+    For each user, it tests if the expected status code is actually returned.
+    This tests if different roles have the right permission levels.
+    """
 
     user = USERS[role]
 
