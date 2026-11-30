@@ -3,13 +3,8 @@
 - [x] Add API call examples to README 
 - [ ] Add Backup & Recovery options
 - [x] See if we can improve & export logging somehow
-- [ ] Add some more weird data:
-  - [ ] Multiple devices with same ip address
-  - [ ] One device used for a lot of different accounts
-  - [ ] Person without department
-  - [ ] Etc.
-- [ ] Rework README
-- [ ] Rework Report
+- [x] Add some more weird data:
+- [x] Rework README
 - [ ] Create Powerpoint
 - [ ] Create demo videos
 - [ ] Document code

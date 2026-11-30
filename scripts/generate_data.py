@@ -365,6 +365,7 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
             g.edge("connected_to_device", all_laptops[i], all_laptops[j])
 
 
+    # Add users that have sessions with services that they don't have access to
     violating = set(rng.sample(range(n_sessions), n_violations))
     used_pairs, expected = set(), []
     for n in range(n_sessions):
