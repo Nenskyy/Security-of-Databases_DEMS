@@ -102,14 +102,14 @@ class GraphBuilder:
         self.vertices = []  # {"label", "properties"}
         self.edges = []     # (label, out_index, in_index)
 
-    def vertex(self, label: str, **properties)-> int :
+    def vertex(self, label: str, **properties: dict | str)-> int :
         """
         Create a vertex and append it to the list, return the position of
         it in the list
         Args:
             label (str): The label of the vertex
-            properties (dict): A dictionary of properties to append to the
-                vertex
+            properties (dict|str): A dictionary of properties, or a single
+            string, to append to the vertex
         Returns:
             int: The current position of the vertex
         """
@@ -171,14 +171,14 @@ def ascii_slug(text):
     return "".join(c for c in text.lower() if c.isalnum())
 
 
-def generate_people(count: int, seed:int = 42) -> list:
+def generate_people(count: int, seed:int = 42) -> list[str]:
     """
         Generates <count> fake names
         Args:
             count (int): The number of fake names to generate
             seed (int, optional): The random seed for the fake names
         Returns:
-            list: A list of fake names generated
+            list[str]: A list of fake names generated
 
     """
     Faker.seed(seed)
@@ -209,7 +209,7 @@ def delete_generated_data():
             raise RuntimeError(f"Could not delete {label} vertices: {result}")
         print(f"Deleted all {label} vertices")
 
-def build(people, n_sessions, n_violations, seed):
+def build(people: list[str], n_sessions: int, n_violations: int, seed: int):
     rng = random.Random(seed)
     g = GraphBuilder()
 
