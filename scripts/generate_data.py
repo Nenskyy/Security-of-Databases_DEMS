@@ -76,9 +76,11 @@ JOB_TITLES = {
     "IT Operations":   ["System Administrator", "Network Engineer", "IT Support"],
 }
 
+#Animal names to be used as PII and be encrypted
 ANIMALS = ["cat", "dog", "horse", "rabbit", "owl", "fox", "dolphin", "penguin",
            "elephant", "tiger", "panda", "wolf", "otter", "hedgehog", "parrot"]
 
+#Safe word values to be hashed, for checking our hash value check
 SAFE_WORDS = ["mum", "dad", "son", "daughter", "pineapple", "orange"]
 
 DATACENTER_NETWORK = "10.20.0.0/24"
@@ -94,14 +96,37 @@ class GraphBuilder:
     Our class for generating the vertices and edges
     """
     def __init__(self):
+        """
+        Init. the list of vertices and edges
+        """
         self.vertices = []  # {"label", "properties"}
         self.edges = []     # (label, out_index, in_index)
 
-    def vertex(self, label, **properties):
+    def vertex(self, label: str, **properties)-> int :
+        """
+        Create a vertex and append it to the list, return the position of
+        it in the list
+        Args:
+            label (str): The label of the vertex
+            properties (dict): A dictionary of properties to append to the
+                vertex
+        Returns:
+            int: The current position of the vertex
+        """
         self.vertices.append({"label": label, "properties": properties})
         return len(self.vertices) - 1
 
-    def edge(self, label, out_index, in_index):
+    def edge(self, label:str, out_index:int, in_index:int):
+        """
+        Creates an edge between two vertexes at position out_index and
+            in_index, leaving the out_vertex
+        Args:
+             label (str): The label of the edge
+             out_index (int): The index of the vertex, in self.vertices from
+                which the edge leaves
+            in_index (int): The index of the vertex, in self.vertices from
+                which the edge enters
+        """
         self.edges.append((label, out_index, in_index))
 
     def insert(self):
