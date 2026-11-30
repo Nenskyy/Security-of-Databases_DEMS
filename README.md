@@ -5,6 +5,13 @@ We are using Apache Hugegraphs as an underlying DBMS, and implement a simple RBA
 
 ![Picture of the graph schema](https://github.com/thedraken/Security-of-Databases_DEMS/blob/main/pngs/graph_scheme.png "Graph schema")
 
+The purpose of this graph database is the analysis of devices, sessions and incidents. 
+- For device management, it gives an overview over shared networks, IP addresses being reused, people using the same device, and reachable attack paths over devices.
+- For session management, the database allows for more oversight, and possibly notice one account creating a large amount of sessions, a device being used from different accounts, or sessions being created for sessions with invalid accounts.
+- For incident management, it allows for a quick analyis of security events, and analysis of any patterns evolving in the data, such as one user being involved in security incidents repeatedly.
+
+By combining these three focuses into one database, we can give a more complete overview over different security measures. Being a graph database, we can efficiently traverse the data, model connections, find outliers, and create strong queries to analyze our system.
+
 ## Setup
 ### Script setup
 You can use `./full_setup.sh` to create the environment, create the docker, and then setup the DB. The steps are also broken down into:
@@ -80,10 +87,11 @@ $ python scripts/pii.py verify "<person_name>" [safe_word] #check a safe word
 This will return either a 0 for correct, or 1 for incorrect (Standard `SystemExit` format)
 
 ## How to use
-The DBMs interface is reachable on `https://localhost:8443`. 
+The Hubble DBMS interface is reachable on `https://localhost:8443`. 
 There are multiple ways to interact using the interface. 
 - The graph scheme is shown on Graph-Overview > hugegraph
 - Gremlin Queries can be executed in Graph Query > GQL Traversal
+**IMPORTANT**: The Hubble interface shows all past Gremlin queries of all users that were entered through Hubble. As such, the Gremlin interface should not be used to add senstive data, as unauthorized users could see the query. For sensitive data, use the API calls listed in `curl_api_reference`.
 
 ## Tests
 RBAC testing can be done with the command
