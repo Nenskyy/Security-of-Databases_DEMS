@@ -295,6 +295,9 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
     #Used for checking later what the word was
     safe_words = {}
 
+    # Used to connect devices
+    all_laptops = []
+
     users, used_usernames, host_counter = [], set(), {}
     for n, (name, dept) in enumerate(zip(people, assignment), start=1):
         dept_roles, office_net = DEPARTMENTS[dept]
@@ -326,6 +329,7 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
 
         laptop = g.vertex("device", name=f"lt-{username}", asset_id=f"LT-{n:04d}",
                           status="active", type="laptop")
+        all_laptops.append(laptop)
         g.edge("uses_device", person, laptop)
         host_counter[office_net] = host_counter.get(office_net, 9) + 1
         address = office_net.rsplit(".", 1)[0] + f".{host_counter[office_net]}"
@@ -338,6 +342,24 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
                       "ip": ip_, "username": username, "department": dept,
                       "allowed": sorted(allowed),
                       "forbidden": sorted(set(SERVICES) - allowed)})
+
+    # Add edge between a laptop and a device
+    if servers and all_laptops:
+        g.edge("connected_to_device", all_laptops[0], servers[SERVERS[0]])
+
+    # Add connections between laptops
+    for i in range(len(all_laptops)-6):
+        child1, child2 = 2*i+1, 2*i+2
+        if child1 < len(all_laptops)-6:
+            g.edge("connected_to_device", all_laptops[i], all_laptops[child1])
+
+            if child2 < len(all_laptops)-6:
+                g.edge("connected_to_device", all_laptops[i], all_laptops[child2])
+
+    for i in range(len(all_laptops)-6, len(all_laptops)-2):
+        for j in range(i+1, len(all_laptops)-2):
+            g.edge("connected_to_device", all_laptops[i], all_laptops[j])
+
 
     violating = set(rng.sample(range(n_sessions), n_violations))
     used_pairs, expected = set(), []

@@ -22,3 +22,8 @@ g.V().hasLabel("session").
   bothE().
   where(otherV().hasLabel("device"))
 ```
+
+All `device` vertices and the edges between them:
+```
+g.V().hasLabel("device")
+```
