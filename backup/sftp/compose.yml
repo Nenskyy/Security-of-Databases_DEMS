@@ -1,0 +1,27 @@
+# Secondary storage prototype. Start it from the repository with:
+#   BACKUP_BASE=$HOME/dems-backup docker compose -f backup/sftp/compose.yml up -d --build
+name: dems_backup_storage
+
+services:
+  sftp:
+    build: .
+    image: dems-backup-sftp:local
+    restart: unless-stopped
+    environment:
+      KEEP_SCHEDULED: ${KEEP_SCHEDULED:-30}
+    ports:
+      - "127.0.0.1:2222:22"
+    volumes:
+      - sftp-data:/data
+      - ${BACKUP_BASE:?set BACKUP_BASE to your backup folder}/sftp:/run/backup:ro
+    cap_drop: [ALL]
+    # Needed by sshd (change user, chroot) and by the publisher (own the stored files).
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID, SYS_CHROOT, KILL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep sshd >/dev/null && pgrep -f publish.sh >/dev/null"]
+      interval: 10s
+
+volumes:
+  sftp-data:

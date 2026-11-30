@@ -1,0 +1,32 @@
+# Isolated recovery server. Used only by restore.py, which creates the volume
+# first and passes every value through its own environment file.
+services:
+  server:
+    image: ${RECOVERY_IMAGE:?}
+    pull_policy: never
+    restart: "no"
+    environment:
+      # PASSWORD enables authentication. The passwords inside the restored
+      # database stay valid; this value does not replace them.
+      PASSWORD: ${RECOVERY_ADMIN_PASSWORD:?}
+      HG_SERVER_AUTH_TOKEN_SECRET: ${RECOVERY_TOKEN_SECRET:?}
+      HG_SERVER_REQUIRE_AUTH_TOKEN_SECRET: "true"
+      HG_SERVER_MIN_FREE_MEMORY: "0"
+      HG_SERVER_STARTUP_TIMEOUT_S: "180"
+      JAVA_OPTIONS: ${RECOVERY_JAVA_OPTIONS:?}
+    mem_limit: ${RECOVERY_MEMORY_LIMIT:?}
+    ports:
+      - "127.0.0.1:${RECOVERY_PORT:?}:8080"
+    volumes:
+      - server-data:/hugegraph-server/rocksdb-data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/versions >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+volumes:
+  server-data:
+    external: true
+    name: ${RECOVERY_VOLUME:?}
