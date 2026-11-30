@@ -235,6 +235,7 @@ def build(people: list[str], n_sessions: int, n_violations: int, seed: int) \
         the list of violations created, and the dictionary of
         name->safe_word values
     """
+    #TODO Add better comments on what the code does
     rng = random.Random(seed)
     g = GraphBuilder()
 
