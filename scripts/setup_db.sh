@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
+#If the script breaks, stop any other command running, we do not want a half state
 set -euo pipefail
+#Change tot he correct directory
 cd "$(dirname "$0")/.."
 
+#Use venv python to run our scripts, which has the correct environment setup via uv
+#See setup_environment.sh for uv environment setup
 echo "setup schema"
 .venv/bin/python scripts/setup_schema.py
 echo "setup RBAC"

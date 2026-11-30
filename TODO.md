@@ -19,10 +19,10 @@
   - [x] pii.py
   - [x] setup_rbac.py
   - [x] setup_schema.py
-  - [ ] create_docker.sh
-  - [ ] setup_db.sh
-  - [ ] setup_environment.sh
-  - [ ] stop_docker.sh
+  - [x] create_docker.sh
+  - [x] setup_db.sh
+  - [x] setup_environment.sh
+  - [x] stop_docker.sh
   - [ ] full_setup.sh
   - [x] rbac_config.py
   - [x] test_rbac.py
