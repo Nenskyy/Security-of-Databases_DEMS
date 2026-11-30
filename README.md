@@ -95,11 +95,7 @@ There are multiple ways to interact using the interface.
 **IMPORTANT**: The Hubble interface shows all past Gremlin queries of all users that were entered through Hubble. As such, the Gremlin interface should not be used to add senstive data, as unauthorized users could see the query. For sensitive data, use the API calls listed in `curl_api_reference`.
 
 ### Network security
-TLS terminates at the edge (Caddy), and traffic behind it is plain HTTP on trusted interfaces only.
-
-```
-Browser -> HTTPS 127.0.0.1:8443 -> Caddy -> HTTP (hg-net)-> Hubble UI ->HTTP (hg-net)->HugeGraph server
-```
+TLS terminates at the Caddy docker, and traffic behind it is plain HTTP on trusted interfaces only.
 
 | Port | Service | Protocol | Bound to | Purpose |
 |------|---------|----------|----------|---------|
