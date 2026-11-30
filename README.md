@@ -1,4 +1,5 @@
 # Security-of-Databases_DEMS
+## Introduction
 This is a group project to create a graph data base for the class _Security of Databases_ at the University of Luxembourg. The database should help with asset management, session control, and investigating security incidents.\
 We are using Apache Hugegraphs as an underlying DBMS, and implement a simple RBAC scheme on top of this.
 
@@ -11,7 +12,7 @@ You can use `./full_setup.sh` to create the environment, create the docker, and 
 
 Once done, the final line of the script will do a curl request, and if you see the version number, the DB is up and available to be used.
 
-If you wish to reset everything, as running `./full_setup.sh` does not delete data, you can call `./full_setup.sh --reset` to wipe all the data. You can also equally call `./scripts/create_docker.sh --reset` if you are only running the separate create docker script.
+If you wish to reset everything, as running `./full_setup.sh` does not delete data, you can call `./full_setup.sh --reset` to wipe all the data. You can also equally call `./scripts/create_docker.sh --reset` if you are only running the separate create docker script. This does not create a new `.env` file unless the previous one is deleted.
 
 Do not forget to make the script executable, using `chmod +x FILENAME`
 

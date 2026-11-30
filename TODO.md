@@ -2,7 +2,7 @@
 - [x] Add tests regarding RBAC permission
 - [x] Add API call examples to README 
 - [ ] Add Backup & Recovery options
-- [ ] See if we can improve & export logging somehow
+- [x] See if we can improve & export logging somehow
 - [ ] Add some more weird data:
   - [ ] Multiple devices with same ip address
   - [ ] One device used for a lot of different accounts
