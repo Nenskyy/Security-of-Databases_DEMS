@@ -1,7 +1,7 @@
 # Security-of-Databases_DEMS
 ## Introduction
 This is a group project to create a graph data base for the class _Security of Databases_ at the University of Luxembourg. The database should help with asset management, session control, and investigating security incidents.\
-We are using Apache Hugegraphs as an underlying DBMS, and implement a simple RBAC scheme on top of this.
+We are using Apache HugeGraph as an underlying DBMS, and implement a simple RBAC scheme on top of this.
 
 ![Picture of the graph schema](https://github.com/thedraken/Security-of-Databases_DEMS/blob/main/pngs/graph_scheme.png "Graph schema")
 
@@ -13,6 +13,7 @@ The purpose of this graph database is the analysis of devices, sessions and inci
 By combining these three focuses into one database, we can give a more complete overview over different security measures. Being a graph database, we can efficiently traverse the data, model connections, find outliers, and create strong queries to analyze our system.
 
 ## Setup
+To setup the database, you need **python**, **Docker** and **mkcert** installed.
 ### Script setup
 You can use `./full_setup.sh` to create the environment, create the docker, and then setup the DB. The steps are also broken down into:
 - `scripts/setup_environment.sh`
@@ -113,6 +114,21 @@ Accepted risks and constraints:
 - For a shared or deployed setup, remove the 8080 host mapping and expose the API only through an extra TLS site in Caddy (e.g. `https://localhost:8444 → server:8080`).
 
 Issue with setup was caused by an invalid CORS request, as caddy thought the request from https://localhost:8443 was invalid as it came from http://localhost:8080, which it rejected. Had to update Caddy to `X-Forwarded-Port 8443` as it assumed the original port would be the default HTTPS port of 443.
+
+## RBAC
+We use the built-in RBAC options in Apache HugeGraph and set up the following roles:
+
+| Role | Permission | Explanation
+| -------- | ------- | ------- |
+| Project Admin | READ, WRITE, DELETE, EXECUTE on the entire graph and schema | The project admin gets full access to everything in the graph (except user management). |
+| Contributor | READ, WRITE, DELETE, EXECUTE on the entire graph | Contributor can fully modify all data in the graph, but cannot change the graph schema. |
+| Session User | READ and EXECUTE on all nodes and edges connected to sessions, WRITE only on sessions and the edges connected to sessions | The session user should only be able to interact with the data relevant for tracking services. We do the differentiation ebtween READ and WRITE rights, so that they f.ex. see the account involved in a session, but not change any data about that account. |
+| Viewer | READ, EXECUTE on the entire graph | Can observe the entire graph, useful for analysis and auditing | 
+
+The permissions are enforced even for Gremlin queries, so a viewer could not use Gremlin queries to modify the graph.
+
+## Encryption
+We recommend using disk-encryption to protect data at rest. 
 
 ## Tests
 RBAC testing can be done with the command
