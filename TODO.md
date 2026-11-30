@@ -1,7 +1,7 @@
 - [x] Adding HTTPS
 - [x] Add tests regarding RBAC permission
 - [x] Add API call examples to README 
-- [ ] Add Backup & Recovery options
+- [x] Add Backup & Recovery options
 - [x] See if we can improve & export logging somehow
 - [x] Add some more weird data:
 - [x] Rework README
