@@ -4,12 +4,12 @@ Usage:
                                     [--violations 8] [--seed 42] [--replace]
 """
 import argparse
-import csv
 import json
 import random
 import sys
 import unicodedata
 from datetime import datetime, timedelta, timezone
+
 from faker import Faker
 
 import common
@@ -17,7 +17,11 @@ import pii
 
 BATCH_SIZE = 500
 
-EXPECTED_PATH = common.ROOT_DIR / "data" / "expected_violations.json"
+#Path to store the list of violation data, e.g. users accessing services they
+# should not be able to
+EXPECTED_VIOLATIONS_PATH = common.ROOT_DIR / "data" / "expected_violations.json"
+#Path to store the list of hashed safe words, so we can check the hashing
+# worked
 EXPECTED_SAFE_WORDS_PATH = common.ROOT_DIR / "data" / ("expected_safe "
                                                        "words.json")
 
@@ -86,7 +90,9 @@ DAYS = 19
 
 
 class GraphBuilder:
-
+    """
+    Our class for generating the vertices and edges
+    """
     def __init__(self):
         self.vertices = []  # {"label", "properties"}
         self.edges = []     # (label, out_index, in_index)
@@ -327,8 +333,8 @@ def main():
                                         args.violations, args.seed)
     graph.insert()
 
-    EXPECTED_PATH.parent.mkdir(exist_ok=True)
-    EXPECTED_PATH.write_text(json.dumps(expected, indent=2), encoding="utf-8")
+    EXPECTED_VIOLATIONS_PATH.parent.mkdir(exist_ok=True)
+    EXPECTED_VIOLATIONS_PATH.write_text(json.dumps(expected, indent=2), encoding="utf-8")
 
     EXPECTED_SAFE_WORDS_PATH.parent.mkdir(exist_ok=True)
     EXPECTED_SAFE_WORDS_PATH.write_text(json.dumps(safe_words, indent=2),
@@ -337,7 +343,7 @@ def main():
     print(f"Inserted {len(graph.vertices)} vertices and {len(graph.edges)} edges "
           f"({args.people} people, {args.sessions} sessions, "
           f"{args.violations} unauthorized).")
-    print(f"Expected violations written to {EXPECTED_PATH.relative_to(common.ROOT_DIR)}")
+    print(f"Expected violations written to {EXPECTED_VIOLATIONS_PATH.relative_to(common.ROOT_DIR)}")
 
 
 if __name__ == "__main__":
