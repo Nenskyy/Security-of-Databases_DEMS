@@ -99,17 +99,17 @@ class GraphBuilder:
         """
         Init. the list of vertices and edges
         """
-        self.vertices = []  # {"label", "properties"}
-        self.edges = []     # (label, out_index, in_index)
+        self.vertices = [str, dict]  # {"label", "properties"}
+        self.edges = []    # (label, out_index, in_index)
 
-    def vertex(self, label: str, **properties: dict | str)-> int :
+    def vertex(self, label: str, **properties: dict | str | bool)-> int :
         """
         Create a vertex and append it to the list, return the position of
         it in the list
         Args:
             label (str): The label of the vertex
-            properties (dict|str): A dictionary of properties, or a single
-            string, to append to the vertex
+            properties (dict|str|bool): A dictionary of properties, or a single
+            string/boolean property, to append to the vertex
         Returns:
             int: The current position of the vertex
         """
