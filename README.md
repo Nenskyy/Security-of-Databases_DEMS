@@ -147,3 +147,7 @@ services:
     volumes:
       - ../../logs:/hugegraph-server/logs   # <-- Change ../../logs to target directory
 ```
+
+
+## Sample Queries
+`Sample_queries.md` contains example queries to find suspicious data that was generated. This may serve as motivation to show some use-cases of the database.
