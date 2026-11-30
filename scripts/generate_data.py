@@ -1,6 +1,6 @@
 """
 Usage:
-    python scripts/generate_data.py [--csv FILE] [--sessions 100]
+    python scripts/generate_data.py [--sessions 100]
                                     [--violations 8] [--seed 42] [--replace]
 """
 import argparse
@@ -109,8 +109,8 @@ class GraphBuilder:
         it in the list
         Args:
             label (str): The label of the vertex
-            properties (dict|str|bool): A dictionary of properties, or a single
-            string/boolean property, to append to the vertex
+            properties (dict|str|bool): A collection of keyword arguments,
+            that becomes properties, to append to the vertex
         Returns:
             int: The current position of the vertex
         """
@@ -135,8 +135,8 @@ class GraphBuilder:
         Function to insert values into the graph using the edges and
         vertices already set in self.vertices and self.edges
         Returns:
-            list: List of Any or None returned by the request to the graph
-            DB to create tne entries
+            list: List of new vertex ids returned by the request to the graph
+            DB to create the entries
         """
         ids = []
         for i in range(0, len(self.vertices), BATCH_SIZE):

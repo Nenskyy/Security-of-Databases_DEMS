@@ -39,7 +39,7 @@ if ! command -v mkcert >/dev/null 2>&1; then
     exit 1
 fi
 
-#Installs `mkcert`'s local CA in the trust stores
+#Installs mkcert's local CA in the trust stores
 echo "Ensure local certificate authority is trusted"
 mkcert -install
 

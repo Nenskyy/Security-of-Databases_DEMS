@@ -14,7 +14,7 @@ echo "create docker"
 echo "setup DB"
 ./scripts/setup_db.sh
 echo "Sending request to get version number back"
-#This is only available on localhost, as it's for the hubble, not the UI!
+#This is only available on localhost, as it's for the HugeGraph server, not the Hubble UI!
 curl http://localhost:8080/versions
-#We print the correct address for the user, as they will access the DB via the UI, which is behind a https proxy
+#We print the correct address for the user, as they will access the DB via the Hubble  UI, which is behind a https proxy
 echo "done. Running at: https://localhost:8443"

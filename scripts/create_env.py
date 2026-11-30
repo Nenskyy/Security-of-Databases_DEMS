@@ -36,9 +36,9 @@ env_file = pathlib.Path(__file__).parent.parent / ".env"
 if env_file.exists():
     raise Exception(".env already exists; will not overwrite.")
 
-#Port number for the hubble instance, will only be used over localhost,
-# so does not need to be HTTPS. A real scenario, this would be secured via
-# TLS as well
+#Port number for the HugeGraph server instance, will only be used over
+# localhost, so does not need to be HTTPS. A real scenario, this would be
+# secured via TLS as well
 port = "8080"
 #port = input("Enter port used for graph database. If using default port 8080, leave empty.")
 #if port == "":
@@ -71,7 +71,8 @@ for role, default_pw in [
     
 #Write the data to the .env file
 env_file.write_text(content)
-#Make sure the file can be read by the hubble docker instance
+#Make sure the file can be read by the owner only, do not want other users to
+# read it
 env_file.chmod(0o600)
 
 print("Created private .env")

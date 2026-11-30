@@ -83,7 +83,7 @@ def create_property_keys():
             raise RuntimeError(
                 f"Property key '{name}' is {existing[name]} in the database but "
                 f"{data_type} in graph_schema.json. Reset the database: "
-                "./create_docker.sh --reset && ./setup_db.sh"
+                "./full_setup.sh --reset"
             )
 
         ensure_schema(

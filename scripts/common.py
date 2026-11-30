@@ -53,6 +53,7 @@ def request(url:str, method, endpoint, body=None):
     """
         - Send an authenticated request and check for errors.
         - inputs:
+            - url (str): The url to send the request to
             - method: Request Type (GET, POST, ...)
             - endpoint: url endpoint (vertexlabels, ...)
             - body: JSON body that is being sent
