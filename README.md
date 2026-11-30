@@ -87,11 +87,36 @@ $ python scripts/pii.py verify "<person_name>" [safe_word] #check a safe word
 This will return either a 0 for correct, or 1 for incorrect (Standard `SystemExit` format)
 
 ## How to use
-The Hubble DBMS interface is reachable on `https://localhost:8443`. 
+The Hubble DBMS interface is reachable on `https://localhost:8088`.
+The HugeGraph UI is reachable on `https://localhost:8443`.
 There are multiple ways to interact using the interface. 
 - The graph scheme is shown on Graph-Overview > hugegraph
 - Gremlin Queries can be executed in Graph Query > GQL Traversal
 **IMPORTANT**: The Hubble interface shows all past Gremlin queries of all users that were entered through Hubble. As such, the Gremlin interface should not be used to add senstive data, as unauthorized users could see the query. For sensitive data, use the API calls listed in `curl_api_reference`.
+
+### Network security
+TLS terminates at the edge (Caddy), and traffic behind it is plain HTTP on trusted interfaces only.
+
+```
+Browser -> HTTPS 127.0.0.1:8443 -> Caddy -> HTTP (hg-net)-> Hubble UI ->HTTP (hg-net)->HugeGraph server
+```
+
+| Port | Service | Protocol | Bound to | Purpose |
+|------|---------|----------|----------|---------|
+| 8443 | Caddy → Hubble | HTTPS | `127.0.0.1` | Web UI |
+| 8088 | Caddy | HTTP | `127.0.0.1` | Redirects to 8443 only |
+| 8080 | HugeGraph server | HTTP | `127.0.0.1` | REST API used by the `scripts/` |
+
+- **The REST API is loopback-only by design.** Port 8080 is published as `127.0.0.1:8080`, so it cannot be reached from other hosts. Loopback traffic never leaves the machine, and sniffing it requires root on the host, which already gives access to `.env` and the Docker volumes.
+- **Caddy only proxies to Hubble.** The REST API is not exposed through Caddy, so `BASE_URL` must point at `http://localhost:8080`, not `8443`.
+- **Container traffic is unencrypted.** Hubble talks to the server over plain HTTP inside the `hg-net` Docker network, which only contains the project's own containers.
+
+Accepted risks and constraints:
+- Any local user or process on the host can reach port 8080. It still has to authenticate.
+- The scripts use HTTP Basic Auth, so credentials are sent with every request. This is safe only because the traffic stays on loopback.
+- For a shared or deployed setup, remove the 8080 host mapping and expose the API only through an extra TLS site in Caddy (e.g. `https://localhost:8444 → server:8080`).
+
+Issue with setup was caused by an invalid CORS request, as caddy thought the request from https://localhost:8443 was invalid as it came from http://localhost:8080, which it rejected. Had to update Caddy to `X-Forwarded-Port 8443` as it assumed the original port would be the default HTTPS port of 443.
 
 ## Tests
 RBAC testing can be done with the command

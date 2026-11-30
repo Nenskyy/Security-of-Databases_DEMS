@@ -13,5 +13,8 @@ echo "create docker"
 ./scripts/create_docker.sh "$@"
 echo "setup DB"
 ./scripts/setup_db.sh
+echo "Sending request to get version number back"
+#This is only available on localhost, as it's for the hubble, not the UI!
 curl http://localhost:8080/versions
+#This is only available on localhost, as it's for the hubble, not the UI!
 echo "done. Running at: https://localhost:8443"

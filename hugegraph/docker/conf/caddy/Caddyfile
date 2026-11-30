@@ -6,7 +6,11 @@
 #HTTPS for Hubble web client
 https://localhost:8443 {
     tls /certs/localhost.pem /certs/localhost-key.pem
-    reverse_proxy hubble:8088
+    # Caddy sends X-Forwarded-Proto/Host but not the port, without it Hubble
+    # assumes 443 and the Origin check fails.
+    reverse_proxy hubble:8088 {
+        header_up X-Forwarded-Port 8443
+    }
     header Strict-Transport-Security "max-age=300"
 }
 

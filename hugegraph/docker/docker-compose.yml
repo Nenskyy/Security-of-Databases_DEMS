@@ -42,7 +42,8 @@ services:
       HG_SERVER_STARTUP_TIMEOUT_S: ${HG_SERVER_STARTUP_TIMEOUT_S-120}
     ports:
 #      - "8080:8080"
-#Only accsible form local host
+      # Loopback-only by design: the REST API speaks plain HTTP and must never
+      # be published on 0.0.0.0. TLS terminates at Caddy (see README "Network security").
       - "127.0.0.1:8080:8080"
     volumes:
       - server-data:/hugegraph-server/rocksdb-data
@@ -64,6 +65,11 @@ services:
         condition: service_healthy
     environment:
       SPRING_DATASOURCE_URL: jdbc:h2:file:/hubble/data/hubble;DB_CLOSE_ON_EXIT=FALSE
+      # Hubble sits behind Caddy (TLS ends there). Trust the proxy's X-Forwarded-*
+      # headers so Hubble sees requests as https://localhost:8443. Otherwise the
+      # browser's Origin (https) mismatches the request (http) and Spring's CORS
+      # filter rejects the login with "Invalid CORS request".
+      SERVER_FORWARD_HEADERS_STRATEGY: native
     #Hubble is only reachable inside the Docker network hg-net.
     #Enabled to enforce https
     expose: ["8088"]
