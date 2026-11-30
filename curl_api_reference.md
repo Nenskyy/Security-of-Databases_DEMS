@@ -25,7 +25,7 @@ AUTH_URL="$BASE/graphspaces/DEFAULT/auth"
 # Define credentials:
 # Replace the credentials by whatever you want to test
 # Reminder: Only the admin accounts can read the schema information
-AUTH=(-u 'contributor_test:contributor_pw')
+AUTH=(-u 'viewer_test:viewer_pw')
 
 # To make unauthenticated requests instead, replace the line above with:
 # AUTH=()

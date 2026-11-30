@@ -14,18 +14,18 @@
 - [ ] Create demo videos
 - [ ] Document code
   - [x] create_env.py
-  - [ ] common.py
+  - [x] common.py
   - [ ] generate_data.py
   - [ ] pii.py
-  - [ ] setup_rbac.py
-  - [ ] set_schema.py
+  - [x] setup_rbac.py
+  - [x] setup_schema.py
   - [ ] create_docker.sh
   - [ ] setup_db.sh
   - [ ] setup_environment.sh
   - [ ] stop_docker.sh
   - [ ] full_setup.sh
-  - [ ] rbac_config.py
-  - [ ] test_rbac.py
+  - [x] rbac_config.py
+  - [x] test_rbac.py
 - [x] Salt and hashing function on new PII data
 - [x] Fix scripts/stop_docker.sh as points to wrong location for docker-compose.yml
 - [ ] OPTIONAL: Encrypt the passwords in the .env file, make sure HughGraph can still read it

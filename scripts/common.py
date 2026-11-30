@@ -1,3 +1,7 @@
+"""
+Contains shared variables and functions for network calls.
+"""
+
 import base64
 import os
 from pathlib import Path
@@ -18,7 +22,9 @@ GRAPHSPACE = "DEFAULT"
 DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 
 # API endpoints
+# Used for authentication commands like user management
 AUTH = f"/graphspaces/{GRAPHSPACE}/auth"
+# Used for data and schema of the graph
 GRAPH_URL = f"{BASE_URL}/graphspaces/DEFAULT/graphs/hugegraph"
 
 # This is used to specify the server we apply to

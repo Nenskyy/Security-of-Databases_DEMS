@@ -1,3 +1,6 @@
+"""
+Uses the data from json/rbac.json to set up the users, groups, and permissions.
+"""
 import os
 import json
 import common
@@ -45,6 +48,14 @@ def find_existing(path, collection, key, value):
 def ensure_object(path, collection, key, value, body):
     """
         Create an object if it does not already exist.
+        - Input
+            - path: url
+            - collection (f.ex. users)
+            - key: attribute key
+            - value: value of attribute
+            - body: The dictonary body to be send to the API
+        - Output:
+            - item if it exists, None else
     """
     existing = find_existing(path, collection, key, value)
 

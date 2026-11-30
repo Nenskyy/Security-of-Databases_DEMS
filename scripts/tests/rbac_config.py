@@ -1,3 +1,9 @@
+"""
+Contains RBAC data for testing.
+File includes USERS and PERMISSIONS that each 
+user should have for each operation.
+"""
+
 import os
 from dotenv import load_dotenv
 from pathlib import Path
